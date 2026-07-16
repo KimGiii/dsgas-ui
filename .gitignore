@@ -1,0 +1,13 @@
+node_modules/
+out/
+dist/
+*.local
+.DS_Store
+*.log
+.env
+
+# 실데이터는 이 저장소에 들어오지 않는다 (혹시 모를 사고 방지)
+*.seed.json
+*.db
+*.sqlite
+*.xlsx

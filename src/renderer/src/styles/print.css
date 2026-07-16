@@ -1,0 +1,128 @@
+/**
+ * 인쇄 서식 (D-037) — 화면 DOM을 그대로 서식화한다: 앱 크롬(사이드바·요약 바·툴바·버튼)을
+ * 숨기고 표를 A4 가로 지면에 맞춘다. "인쇄 서식은 이 표 그대로"(04 문서 7.1).
+ * 값은 tokens.css 변수만 사용.
+ */
+
+/* 인쇄 전용 날짜 줄 — 화면에서는 숨김 (판매일지: 날짜가 인쇄 시 숨겨지는 툴바에만 있음) */
+.print-date {
+  display: none;
+}
+
+/* 인쇄 전용 회사 정보 줄(주소·전화) — 화면에서는 숨김 */
+.print-company {
+  display: none;
+}
+
+/* 품목 21열 수용 — 가로 지면 */
+@page {
+  size: A4 landscape;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    overflow: visible;
+    background: var(--color-surface);
+  }
+
+  /* ── 앱 크롬 제거 ── */
+  .sidebar,
+  .summary-bar,
+  .dashboard-toolbar,
+  .date-nav,
+  .btn,
+  .grid-add-row,
+  .col-action,
+  .toast-region,
+  .dialog-overlay,
+  .dashboard-meta {
+    display: none !important;
+  }
+
+  .app-shell,
+  .content {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .content-scroll {
+    overflow: visible;
+    padding: 0;
+    animation: none;
+  }
+
+  .page-header {
+    margin-bottom: var(--space-4);
+  }
+
+  .print-date {
+    display: block;
+    margin-bottom: var(--space-4);
+    font-weight: 700;
+  }
+
+  .print-company {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-text-sub);
+  }
+
+  /* ── 카드 → 지면: 그림자·스크롤 제거, 표가 쪽 단위로 자연 분할되게 ── */
+  .card {
+    box-shadow: none;
+    border-radius: 0;
+    border: none;
+    padding: 0;
+  }
+
+  .grid-card,
+  .sales-grid-card {
+    overflow: visible;
+  }
+
+  .stock-tables {
+    gap: var(--space-4);
+  }
+
+  .stock-table-block {
+    break-inside: avoid;
+  }
+
+  /* ── 표: sticky 해제(지면엔 스크롤이 없다) + 21열이 들어가게 축소 ── */
+  .data-table th,
+  .stock-table .col-label,
+  .stock-table .col-rowsum {
+    position: static;
+    /* 고정 열의 접힘 그림자는 화면 스크롤 은유 — 지면에선 잉크 낭비(D-058) */
+    box-shadow: none;
+  }
+
+  .data-table {
+    font-size: var(--text-sm);
+  }
+
+  .data-table th,
+  .data-table td {
+    height: auto;
+    padding: var(--space-1) var(--space-2);
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  /* ── 입력 크롬 제거 — 값만 지면에 (판매일지 그리드) ── */
+  .data-table .input {
+    border: none;
+    background: transparent;
+    padding: 0;
+    appearance: none;
+    box-shadow: none;
+  }
+}

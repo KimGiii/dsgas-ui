@@ -1,0 +1,245 @@
+/**
+ * 앱 셸 레이아웃 — 사이드바(층위 2) + 콘텐츠(층위 0) + 고정 요약 바
+ * 값은 tokens.css 변수만 사용
+ */
+
+.app-shell {
+  display: flex;
+  height: 100%;
+}
+
+/* ── 사이드바 — brand-900, 층위 2 ── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--size-sidebar);
+  background: var(--color-brand-900);
+  color: var(--color-on-dark);
+}
+
+/* 워드마크 — 심볼(원형 게이지 大) + 워드마크. 로고는 상위 UI 요소에만 (Material 원칙 1) */
+.sidebar-wordmark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-bottom: 1px solid var(--color-on-dark-divider);
+}
+
+.sidebar-wordmark svg {
+  flex-shrink: 0;
+  color: var(--color-on-dark);
+}
+
+/* 브랜드 심볼 프레임 — 40px 심볼을 48px 강철 배지에 담아 브랜드를 더 확실히 각인
+   (brand-900 위 단색 규율 유지 — 다색 변형 금지) */
+.sidebar-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius);
+  background: var(--color-on-dark-selected);
+  color: var(--color-on-dark);
+}
+
+.sidebar-wordmark-text {
+  min-width: 0;
+}
+
+.sidebar-wordmark strong {
+  display: block;
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  font-weight: 700;
+  color: var(--color-on-dark);
+}
+
+.sidebar-wordmark span {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-on-dark-faint);
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--size-control);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  border-left: 3px solid transparent;
+  color: var(--color-on-dark-sub);
+  font-size: var(--text-base);
+  text-align: left;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.sidebar-item:hover {
+  background: var(--color-brand-700);
+  color: var(--color-on-dark);
+}
+
+.sidebar-item[aria-current='page'] {
+  background: var(--color-on-dark-selected);
+  border-left-color: var(--color-accent-bright);
+  color: var(--color-on-dark);
+  font-weight: 700;
+}
+
+/* 어두운 배경 위 포커스 링은 밝은 액센트 변형 사용 */
+.sidebar-item:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: -2px;
+}
+
+.sidebar-item svg {
+  flex-shrink: 0;
+}
+
+/* 사이드바 하단 — DB 상태 + 버전 */
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-on-dark-divider);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-on-dark-faint);
+}
+
+.sidebar-db {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sidebar-version {
+  font-variant-numeric: tabular-nums;
+}
+
+.status-dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-dark-faint);
+}
+
+/* 정상 상태 점 — 은은한 후광으로 '살아있음' 표시(정적, 장식 애니메이션 아님) */
+.status-dot.is-ok {
+  box-shadow: 0 0 0 3px var(--color-ok-glow);
+}
+
+.status-dot.is-ok {
+  background: var(--color-ok);
+}
+
+.status-dot.is-error {
+  background: var(--color-danger);
+}
+
+/* ── 콘텐츠 영역 ── */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-8);
+  /* 페이지 전환: opacity만 150ms (슬라이드 금지 — 장부는 즉시 펼쳐진다) */
+  animation: page-enter var(--duration-fast) var(--ease-standard);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── 페이지 헤더 (제목 + 도구) ── */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-5);
+  /* 장부 머리줄 — 제목 아래 강철 하네스 (ledger header rule) */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-header .subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text-sub);
+}
+
+.page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ── 고정 요약 바 — 층위 2, 저장 버튼 자리 ── */
+.summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-shrink: 0;
+  padding: var(--space-4) var(--space-8);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: var(--shadow-bar);
+}
+
+.summary-bar-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* 계정 상태(누적 잔고) ↔ 금일 입력 수치를 가르는 세로 구분선 — 성격이 다른 두 묶음을 분리(D-059) */
+.summary-bar-divider {
+  width: 1px;
+  align-self: stretch;
+  margin: var(--space-2) 0;
+  background: var(--color-border);
+}
+
+/* 금일현황 요약 바 — 총 재고는 상단 '하루의 답' 밴드로 옮겼고(중복 제거),
+   요약 바에는 안내와 행동(인쇄·내보내기·저장)만 남긴다(iter-1 지시 1). */
+.summary-bar-note {
+  min-width: 0;
+}
+
+.summary-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

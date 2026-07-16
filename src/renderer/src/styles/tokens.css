@@ -1,0 +1,120 @@
+/**
+ * 디자인 토큰 — docs/04-UIUX-디자인.md 와 1:1 대응 (문서 수정 시 동기화 필수)
+ * 브랜드 방향: "강철 장부(Steel Ledger)" · 라이트 테마 고정 · WCAG AA 이상
+ */
+:root {
+  /* ── 브랜드 컬러: 강청색(Steel Blue) 명도 스케일 (Material 500 중심) ── */
+  --color-brand-50: #eef4fa; /* 선택 행·hover tint (배경 전용) */
+  --color-brand-100: #d8e5f3; /* 활성 탭·선택 상태 배경 */
+  --color-brand-300: #7fa8d1; /* 비활성 강조·포커스 보조 (장식 전용) */
+  --color-brand-500: #1e5a96; /* 주색 — 흰 배경 대비 7.1:1 */
+  --color-brand-700: #123f6d; /* 진한 강조·사이드바 hover — 흰 글자 10.7:1 */
+  --color-brand-900: #0a2a4a; /* 사이드바·스플래시 배경 — 흰 글자 14.1:1 */
+
+  /* ── 액센트: 심해 청록 — 저장 버튼·핵심 CTA 전용 ── */
+  --color-accent: #0e7490; /* 흰 글자 5.4:1 (AA) */
+  --color-accent-hover: #155e75; /* 흰 글자 7.0:1 */
+  --color-accent-active: #0b5b72;
+  --color-accent-bright: #22b8cf; /* 어두운 배경(사이드바) 위 포커스 링 전용 */
+
+  /* ── 시맨틱 컬러 (의미 전달 전용 — 장식 금지) ── */
+  --color-danger: #c0392b; /* 재고 부족·오류 — 흰 배경 텍스트 5.4:1 */
+  --color-danger-bg: #fbeae8;
+  --color-warning: #b45309; /* 대여·주의 — 5.0:1 */
+  --color-warning-bg: #fdf1e3;
+  --color-ok: #0a7a3d; /* 정상·성공·회수 — 5.4:1 */
+  --color-ok-bg: #e7f4ec;
+  --color-ok-glow: rgb(10 122 61 / 0.22); /* DB 정상 상태 점 후광 (장식 아님·상태 표시) */
+
+  /* ── 중립(뉴트럴) — 데이터가 주인공 ── */
+  --color-bg: #f5f7fa; /* 앱 배경 (층위 0) */
+  --color-surface: #ffffff; /* 카드·그리드·다이얼로그 (층위 1+) */
+  --color-surface-sunken: #edf1f5; /* 그리드 헤더·비활성 영역 */
+  --color-text: #1a1d21; /* 본문 — 15.9:1 */
+  --color-text-sub: #55606c; /* 보조 라벨 — 6.4:1 */
+  --color-border: #adb6c2; /* 카드·그리드 선 — 흰 배경 대비 2.05:1 (D-057) */
+  --color-border-strong: #8b94a0; /* 입력 테두리·헤더 구분선 — 3.08:1, WCAG 1.4.11 충족 (D-057) */
+
+  /* 어두운 표면(사이드바) 위 텍스트·상태 */
+  --color-on-dark: #ffffff;
+  --color-on-dark-sub: rgb(255 255 255 / 0.78);
+  --color-on-dark-faint: rgb(255 255 255 / 0.5);
+  --color-on-dark-selected: rgb(255 255 255 / 0.14); /* 활성 메뉴 배경 */
+  --color-on-dark-divider: rgb(255 255 255 / 0.1); /* 사이드바 워드마크·푸터 구분 하네스 */
+
+  /* ── 타이포 (Pretendard · 행높이 4px 배수 베이스라인 그리드) ── */
+  --font-family:
+    'Pretendard', 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo',
+    sans-serif;
+  --text-display: 32px; /* 요약 수치·잔고 카드 */
+  --leading-display: 40px;
+  --text-title: 24px; /* 페이지 제목 */
+  --leading-title: 32px;
+  --text-heading: 20px; /* 섹션 제목 */
+  --leading-heading: 28px;
+  --text-base: 17px; /* 본문·그리드 셀 (기본 16px 이상 규칙) */
+  --leading-base: 24px;
+  --text-sm: 15px; /* 보조 라벨·캡션 전용 */
+  --leading-sm: 20px;
+  --text-lg: var(--text-heading); /* 구버전 명명 호환 */
+
+  /* ── 간격 (4px 기반 스케일) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── 크기 규칙 ── */
+  --size-row: 48px; /* 그리드 행 (≥44px 규칙) */
+  --size-row-header: 44px; /* 그리드 헤더 */
+  --size-control: 48px; /* 버튼·입력 필드 높이 */
+  --size-badge: 28px; /* 상태 배지 높이 */
+  --size-sidebar: 240px; /* 사이드바 폭 */
+  --size-balance-card: 172px; /* 잔고 카드 최소 폭 (수치 + 의미 문구 수용) */
+  --size-date-label: 176px; /* 날짜 라벨 최소 폭 */
+  --size-day-cell: 40px; /* 달력 날짜 셀 — 40-60대 클릭 타깃 (D-055) */
+  --size-placeholder: 240px; /* 자리표시자 최소 높이 */
+  --size-settings-card: 320px; /* 설정 카드 최소 폭 */
+  --size-settings-grid-col: 420px; /* 설정 카드 최소 폭 — 경로+버튼 한 줄 수용(D-050). 1열↔2열 전환 기준(900px)의 근거 */
+  --size-settings-grid: 1440px; /* 설정 그리드 최대 폭 — 카드 1장 ≤708px로 묶어 라벨↔값 공백을 막는다(D-061, D-052로 지웠던 864px 상한의 재도입·완화) */
+  --size-chip: 120px; /* 품목 칩 최소 폭 */
+  --size-master-name: 240px; /* 기준정보 이름 열 최소 폭 */
+  --size-master-memo: 560px; /* 기준정보 메모 열 최대 폭 — 넘치면 줄바꿈(표가 창 폭을 따라 늘어나지 않게, D-062) */
+  --size-vehicle-col: 96px; /* 차량별 재고 차량명 열 폭 (구분 열 sticky offset과 동기, D-035) */
+  --size-status-label: 96px; /* 금일현황 구분 열 고정 폭 */
+  --size-status-item: 80px; /* 금일현황 품목 열 고정 폭 (모든 표 통일) */
+  --size-gate-panel: 480px; /* 시작 게이트 안내 패널 최대 폭 (D-038) */
+  --size-customer-menu: 480px; /* 거래처 검색 드롭다운 최대 폭 */
+
+  /* ── 표면·깊이 (층위 0<1<2<3) ── */
+  --radius: 8px; /* 카드·버튼 */
+  --radius-lg: 12px; /* 다이얼로그 */
+  --radius-pill: 999px; /* 배지 */
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.06);
+  --shadow-bar: 0 -2px 8px rgb(16 24 40 / 0.1);
+  --shadow-dialog: 0 8px 24px rgb(16 24 40 / 0.18);
+  /* 고정(sticky) 구분 열 오른쪽 접힘 그림자 — 가로 스크롤 시 열이 떠 있음을 표현(층위 표현 전용) */
+  --shadow-sticky-col: 6px 0 8px -6px rgb(16 24 40 / 0.16);
+  --shadow-sticky-col-right: -6px 0 8px -6px rgb(16 24 40 / 0.16); /* 우측 고정 합계 열 — 좌측 고정과 대칭(D-058) */
+  /* 신뢰 중단 경고 다이얼로그(DiskGuard) — 층위 3을 더 깊게 각인하는 "설계된 경고" 전용 */
+  --shadow-guard: 0 16px 48px rgb(10 42 74 / 0.36);
+  --color-dim: rgb(10 42 74 / 0.4); /* 다이얼로그 배경 딤 */
+  --color-dim-strong: rgb(10 42 74 / 0.62); /* DiskGuard 딤 — 조작 차단을 더 단호하게 */
+
+  /* ── 강조 폭(스파인) — 잔고 카드·사이드바 활성 바 등 좌측 강철 스파인 ── */
+  --spine: 4px;
+
+  /* ── 모션 (transform/opacity 전용) ── */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── 구버전 명명 호환 별칭 ── */
+  --color-primary: var(--color-brand-500);
+}
